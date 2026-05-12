@@ -1,6 +1,6 @@
-# 🎭 FER2013+ Facial Expression Recognition
+# Facial Emotion Recognition with ResNet18 Fine-tuning
 
-A deep learning project for recognizing 7 facial emotions using **ResNet18 transfer learning** with 3-stage progressive unfreezing on the **FER2013+** dataset.
+A deep learning project for recognizing 8 facial emotions using **ResNet18 transfer learning** with 3-stage progressive unfreezing on the **FER2013+** dataset.
 
 ---
 
