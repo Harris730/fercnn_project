@@ -1,0 +1,75 @@
+# ============================================================
+#  FER2013+ Facial Expression Recognition - Configuration
+# ============================================================
+
+model:
+  name: resnet18                  # options: resnet18, baseline_cnn
+  num_classes: 7
+  pretrained: true                # use ImageNet pretrained weights
+  input_size: 224                 # 224 for resnet18, 48 for baseline_cnn
+  dropout: 0.5
+
+classes:
+  - angry
+  - disgust
+  - fear
+  - happy
+  - sad
+  - surprise
+  - neutral
+
+data:
+  train_dir: data/fer2013/train
+  test_dir: data/fer2013/test
+  sample_csv: data/sample_data.csv
+  num_workers: 4
+  pin_memory: true
+
+training:
+  batch_size: 64
+  patience: 12                    # early stopping patience
+  min_delta: 0.0001               # minimum improvement threshold
+
+  # 3-Stage Progressive Unfreezing (ResNet18 only)
+  stage1_end: 8                   # epochs 1-8:  head only
+  stage2_end: 20                  # epochs 9-20: layer4 + head
+  # stage3: epoch 21+ full fine-tune
+
+  # Learning rates per stage
+  stage1_lr_head: 0.001
+  stage2_lr_layer4: 0.0001
+  stage2_lr_head: 0.001
+  stage3_lr_backbone: 0.00001
+  stage3_lr_head: 0.0001
+
+  # Scheduler
+  scheduler: cosine               # options: cosine, plateau
+  warmup_epochs: 5
+
+augmentation:
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter:
+    brightness: 0.3
+    contrast: 0.3
+
+normalization:
+  # ImageNet stats (for ResNet18)
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+checkpoints:
+  save_dir: checkpoints/
+  best_model: checkpoints/best_resnet18.pth
+
+results:
+  save_dir: results/
+  log_csv: results/training_log.csv
+  baseline_metrics: results/baseline_metrics.json
+  improved_metrics: results/improved_metrics.json
+
+inference:
+  confidence_threshold: 0.3      # minimum confidence to report
+  show_all_scores: true
+  save_output: true
+  output_csv: results/predictions.csv

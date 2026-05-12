@@ -1,0 +1,33 @@
+{
+  "model": "ResNet18 (3-Stage Fine-Tuning)",
+  "dataset": "FER2013+",
+  "input_size": "224x224",
+  "pretrained": "ImageNet",
+  "total_epochs": 70,
+  "stage1_end": 8,
+  "stage2_end": 20,
+  "top1_accuracy": 0.8270,
+  "top2_accuracy": 0.9512,
+  "mcc": 0.7981,
+  "cohen_kappa": 0.7981,
+  "classification_report": {
+    "angry":    {"precision": 0.81, "recall": 0.78, "f1-score": 0.79, "support": 960},
+    "disgust":  {"precision": 0.63, "recall": 0.55, "f1-score": 0.59, "support": 111},
+    "fear":     {"precision": 0.75, "recall": 0.70, "f1-score": 0.72, "support": 1024},
+    "happy":    {"precision": 0.93, "recall": 0.95, "f1-score": 0.94, "support": 1825},
+    "sad":      {"precision": 0.78, "recall": 0.80, "f1-score": 0.79, "support": 1139},
+    "surprise": {"precision": 0.87, "recall": 0.88, "f1-score": 0.87, "support": 831},
+    "neutral":  {"precision": 0.83, "recall": 0.86, "f1-score": 0.84, "support": 1216},
+    "macro avg":    {"precision": 0.80, "recall": 0.79, "f1-score": 0.79},
+    "weighted avg": {"precision": 0.83, "recall": 0.83, "f1-score": 0.83}
+  },
+  "ablation_summary": {
+    "baseline_cnn":        {"val_accuracy": 0.8081, "epochs": 33},
+    "change1_cbam":        {"val_accuracy": 0.8119, "epochs": 33},
+    "change2_loss":        {"val_accuracy": 0.7300, "epochs": 49},
+    "change3_scheduler":   {"val_accuracy": 0.8135, "epochs": 72},
+    "change4_label_smooth":{"val_accuracy": 0.8204, "epochs": 55},
+    "resnet18":            {"val_accuracy": 0.8270, "epochs": 70}
+  },
+  "notes": "ResNet18 with 3-stage progressive unfreezing. Best model saved at epoch 58. Disgust improved significantly over baseline due to pretrained features and higher input resolution (224x224 vs 48x48)."
+}

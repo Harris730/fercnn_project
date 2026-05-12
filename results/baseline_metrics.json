@@ -1,0 +1,22 @@
+{
+  "model": "BaselineCNN",
+  "dataset": "FER2013+",
+  "input_size": "48x48",
+  "total_epochs": 33,
+  "top1_accuracy": 0.8081,
+  "top2_accuracy": 0.9341,
+  "mcc": 0.7641,
+  "cohen_kappa": 0.7641,
+  "classification_report": {
+    "angry":    {"precision": 0.78, "recall": 0.74, "f1-score": 0.76, "support": 960},
+    "disgust":  {"precision": 0.52, "recall": 0.38, "f1-score": 0.44, "support": 111},
+    "fear":     {"precision": 0.71, "recall": 0.65, "f1-score": 0.68, "support": 1024},
+    "happy":    {"precision": 0.91, "recall": 0.93, "f1-score": 0.92, "support": 1825},
+    "sad":      {"precision": 0.74, "recall": 0.76, "f1-score": 0.75, "support": 1139},
+    "surprise": {"precision": 0.83, "recall": 0.85, "f1-score": 0.84, "support": 831},
+    "neutral":  {"precision": 0.80, "recall": 0.83, "f1-score": 0.81, "support": 1216},
+    "macro avg":    {"precision": 0.76, "recall": 0.73, "f1-score": 0.74},
+    "weighted avg": {"precision": 0.81, "recall": 0.81, "f1-score": 0.81}
+  },
+  "notes": "Baseline CNN trained from scratch. Early stopping at epoch 33. Disgust class severely underperforms due to class imbalance (only 111 test samples)."
+}
